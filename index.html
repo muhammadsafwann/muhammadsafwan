@@ -89,6 +89,7 @@
       max-width: 1140px;
       margin: 0 auto;
       padding: 0 2rem;
+      position: relative; /* needed for absolute dropdown positioning */
     }
     .nav-logo {
       font-family: 'DM Serif Display', serif;
@@ -102,6 +103,7 @@
       display: flex;
       gap: 2.2rem;
       align-items: center;
+      position: relative; /* for the underline span */
     }
     .nav-links a {
       font-size: .9rem;
@@ -109,8 +111,21 @@
       color: var(--text-muted);
       transition: color .2s;
       letter-spacing: .02em;
+      position: relative; /* stacking context */
     }
     .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    /* Sliding underline */
+    .nav-underline {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      pointer-events: none;
+      transition: left 0.3s ease, width 0.3s ease, top 0.3s ease;
+    }
 
     .nav-right { display: flex; align-items: center; gap: 1rem; }
 
@@ -146,7 +161,7 @@
     }
     .theme-toggle-icon i { font-size: .65rem; color: var(--text-muted); }
 
-    /* Mobile menu */
+    /* Mobile menu toggle */
     .menu-toggle {
       display: none;
       background: none; border: none;
@@ -287,20 +302,6 @@
       line-height: 1;
     }
 
-    /* Scroll indicator */
-    .scroll-hint {
-      position: absolute;
-      bottom: 2.5rem; left: 50%;
-      transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: .5rem;
-      color: var(--text-muted);
-      font-size: .78rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      opacity: 0; animation: fadeIn 1s 1.2s forwards;
-    }
-    .scroll-hint i { animation: bounce 2s infinite; font-size: .9rem; }
-
     /* ─── SECTION BASE ───────────────────────────────────── */
     section { padding: 7rem 0; }
     section:nth-child(even) { background: var(--bg-subtle); transition: background .35s; }
@@ -380,12 +381,11 @@
     .stat-lbl { font-size: .88rem; color: var(--text-muted); font-weight: 500; }
 
     /* ─── SKILLS ─────────────────────────────────────────── */
-    /* FIX: align-items: start keeps cards top-aligned regardless of content length */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 2rem;
-      align-items: start;   /* ← KEY FIX: prevents taller cards from shifting neighbours */
+      align-items: start;   /* keeps cards top‑aligned regardless of height */
     }
     .skill-card {
       background: var(--bg-card);
@@ -684,109 +684,36 @@
       .contact-grid { grid-template-columns: 1fr; max-width: 280px; margin-left: auto; margin-right: auto; }
     }
     @media (max-width: 700px) {
+      .nav-links { display: none; }
+      /* Mobile dropdown menu */
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 1rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        padding: 1.5rem 1.8rem;
+        gap: 1.2rem;
+        min-width: 220px;
+        z-index: 998;
+        animation: fadeUp 0.25s ease;
+      }
+      .nav-links.open a {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text);
+        transition: color 0.2s;
+      }
+      .nav-links.open a:hover {
+        color: var(--accent);
+      }
       .menu-toggle { display: block; }
       .stats-col { grid-template-columns: 1fr 1fr; }
       section { padding: 5rem 0; }
-
-      /* ── Drawer backdrop ── */
-      .nav-backdrop {
-        display: none;
-        position: fixed; inset: 0;
-        z-index: 996;
-        background: rgba(0,0,0,0);
-        transition: background .35s;
-      }
-      .nav-backdrop.visible {
-        display: block;
-        background: rgba(0,0,0,.45);
-      }
-
-      /* ── Drawer panel ── */
-      .nav-links {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: 0; right: 0; bottom: 0;
-        width: min(300px, 82vw);
-        background: var(--bg-card);
-        border-left: 1px solid var(--border);
-        box-shadow: -8px 0 40px rgba(0,0,0,.18);
-        padding: 0;
-        gap: 0;
-        z-index: 997;
-        transform: translateX(100%);
-        transition: transform .38s cubic-bezier(.4,0,.2,1);
-        overflow-y: auto;
-      }
-      .nav-links.open {
-        transform: translateX(0);
-      }
-
-      /* ── Drawer header row ── */
-      .nav-links::before {
-        content: 'Menu';
-        display: flex;
-        align-items: center;
-        font-family: 'DM Serif Display', serif;
-        font-size: 1.25rem;
-        color: var(--text);
-        padding: 1.4rem 1.8rem 1.2rem;
-        border-bottom: 1px solid var(--border);
-        letter-spacing: .02em;
-        flex-shrink: 0;
-      }
-
-      /* ── Individual link rows ── */
-      .nav-links li {
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-links li:last-child {
-        border-bottom: none;
-      }
-      .nav-links a {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 1.1rem 1.8rem;
-        font-size: 1rem;
-        font-weight: 500;
-        color: var(--text-muted);
-        letter-spacing: .02em;
-        transition: background .18s, color .18s, padding-left .18s;
-      }
-      .nav-links a::after {
-        content: '\f054';
-        font-family: 'Font Awesome 6 Free';
-        font-weight: 900;
-        font-size: .65rem;
-        color: var(--border);
-        transition: color .18s, transform .18s;
-      }
-      .nav-links a:hover,
-      .nav-links a.active {
-        background: var(--accent-light);
-        color: var(--accent);
-        padding-left: 2.2rem;
-      }
-      .nav-links a:hover::after,
-      .nav-links a.active::after {
-        color: var(--accent);
-        transform: translateX(3px);
-      }
-
-      /* ── Footer area inside drawer ── */
-      .nav-links::after {
-        content: 'Muhammad Safwan · 2026';
-        display: block;
-        margin-top: auto;
-        padding: 1.6rem 1.8rem;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: .7rem;
-        color: var(--text-muted);
-        letter-spacing: .06em;
-        border-top: 1px solid var(--border);
-        flex-shrink: 0;
-      }
     }
     @media (max-width: 480px) {
       .projects-grid { grid-template-columns: 1fr; }
@@ -807,6 +734,7 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
+      <span class="nav-underline"></span>
     </ul>
 
     <div class="nav-right">
@@ -821,7 +749,6 @@
       </button>
     </div>
   </div>
-  <div class="nav-backdrop" id="navBackdrop"></div>
 </nav>
 
 <!-- ─── HERO ──────────────────────────────────────────────── -->
@@ -849,10 +776,7 @@
       </div>
     </div>
   </div>
-  <div class="scroll-hint">
-    <span>scroll</span>
-    <i class="fas fa-chevron-down"></i>
-  </div>
+  <!-- SCROLL HINT REMOVED -->
 </section>
 
 <!-- ─── ABOUT ─────────────────────────────────────────────── -->
@@ -897,7 +821,7 @@
       <span class="section-eyebrow">What I work with</span>
       <h2 class="section-heading">Skills &amp; Expertise</h2>
       <div class="divider"></div>
-      <p class="section-subhead">Not an expert yet, but these are the languages, tools, and practices I've been learning and building with</p>
+      <p class="section-subhead">Not an expert yet, but these are the languages, tools, and practices I've been learning and building with.</p>
     </div>
     <!-- All three cards use align-items: start on the parent grid so they're top-aligned regardless of height -->
     <div class="skills-grid">
@@ -989,25 +913,25 @@
           <!-- ▼▼ SLIDES — one .carousel-slide per image ▼▼ -->
           <div class="carousel-track">
 
-            <!-- Slide 1: dashboard view -->
-            <div class="carousel-slide">
-              <img src="dashboard.jpeg"
-                   alt="University FAQ Chatbot — dashboard view"
-                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f1f5f9%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Edashboard.jpeg%3C/text%3E%3C/svg%3E'" />
-            </div>
-
-            <!-- Slide 2: screenshot 1 -->
+            <!-- Slide 1: screenshot 1 -->
             <div class="carousel-slide">
               <img src="picture1.jpeg"
                    alt="University FAQ Chatbot — screenshot 1"
                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f1f5f9%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Epicture1.jpeg%3C/text%3E%3C/svg%3E'" />
             </div>
 
-            <!-- Slide 3: screenshot 2 -->
+            <!-- Slide 2: screenshot 2 -->
             <div class="carousel-slide">
               <img src="picture2.jpeg"
                    alt="University FAQ Chatbot — screenshot 2"
                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f1f5f9%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Epicture2.jpeg%3C/text%3E%3C/svg%3E'" />
+            </div>
+
+            <!-- Slide 3: dashboard view -->
+            <div class="carousel-slide">
+              <img src="dashboard.jpeg"
+                   alt="University FAQ Chatbot — dashboard view"
+                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f1f5f9%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Edashboard.jpeg%3C/text%3E%3C/svg%3E'" />
             </div>
 
           </div>
@@ -1239,37 +1163,67 @@
   /* ── Mobile Menu ── */
   const menuToggle = document.getElementById('menuToggle');
   const navLinks   = document.getElementById('navLinks');
-  const backdrop   = document.getElementById('navBackdrop');
-
-  function openMenu() {
-    navLinks.classList.add('open');
-    backdrop.classList.add('visible');
-    menuToggle.querySelector('i').className = 'fas fa-times';
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMenu() {
-    navLinks.classList.remove('open');
-    backdrop.classList.remove('visible');
-    menuToggle.querySelector('i').className = 'fas fa-bars';
-    document.body.style.overflow = '';
-  }
-
   menuToggle.addEventListener('click', () => {
-    navLinks.classList.contains('open') ? closeMenu() : openMenu();
+    navLinks.classList.toggle('open');
+    const icon = menuToggle.querySelector('i');
+    icon.classList.toggle('fa-bars');
+    icon.classList.toggle('fa-times');
   });
-  backdrop.addEventListener('click', closeMenu);
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.querySelector('i').className = 'fas fa-bars';
+  }));
 
-  /* ── Active Nav on Scroll ── */
+  /* ── Active Nav on Scroll + Sliding Underline ── */
   const sections  = document.querySelectorAll('section[id]');
   const navAnchors = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
+  const underline = document.querySelector('.nav-underline');
+
+  function moveUnderline(target) {
+    if (!target || !underline) return;
+    const container = navLinks;
+    const linkRect = target.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    underline.style.left = (linkRect.left - containerRect.left) + 'px';
+    underline.style.top = (linkRect.bottom - containerRect.top + 2) + 'px';
+    underline.style.width = linkRect.width + 'px';
+  }
+
+  function updateActiveNav() {
     let current = '';
     sections.forEach(s => { if (window.scrollY + 100 >= s.offsetTop) current = s.id; });
+    let activeLink = null;
     navAnchors.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      const isActive = a.getAttribute('href') === '#' + current;
+      a.classList.toggle('active', isActive);
+      if (isActive) activeLink = a;
     });
-  }, { passive: true });
+    if (activeLink) moveUnderline(activeLink);
+    else if (navAnchors.length) moveUnderline(navAnchors[0]); // fallback to first
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  // set initial active state and underline position
+  updateActiveNav();
+
+  // Hover effect: move underline on mouseenter, then restore on mouseleave to active link
+  navLinks.addEventListener('mouseenter', (e) => {
+    const link = e.target.closest('a');
+    if (link) moveUnderline(link);
+  }, true); // capture phase to ensure we catch hover on links
+
+  navLinks.addEventListener('mouseleave', () => {
+    // restore underline to the currently active link
+    const active = navLinks.querySelector('a.active');
+    if (active) moveUnderline(active);
+    else if (navAnchors.length) moveUnderline(navAnchors[0]);
+  });
+
+  // Also move underline on touch (mobile) when a link is clicked – the scroll will update it,
+  // but this makes it immediate on tap before the scroll completes.
+  navAnchors.forEach(a => {
+    a.addEventListener('click', () => moveUnderline(a));
+  });
 
   /* ── Smooth Scroll ── */
   document.querySelectorAll('a[href^="#"]').forEach(a => {
