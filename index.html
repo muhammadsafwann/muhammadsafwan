@@ -684,19 +684,109 @@
       .contact-grid { grid-template-columns: 1fr; max-width: 280px; margin-left: auto; margin-right: auto; }
     }
     @media (max-width: 700px) {
-      .nav-links { display: none; }
-      .nav-links.open {
-        display: flex; flex-direction: column;
-        position: fixed; inset: 64px 0 0 0;
-        background: var(--nav-bg); backdrop-filter: blur(16px);
-        padding: 2.5rem 2rem; gap: 1.8rem;
-        border-top: 1px solid var(--border);
-        z-index: 998;
-      }
-      .nav-links.open a { font-size: 1.1rem; }
       .menu-toggle { display: block; }
       .stats-col { grid-template-columns: 1fr 1fr; }
       section { padding: 5rem 0; }
+
+      /* ── Drawer backdrop ── */
+      .nav-backdrop {
+        display: none;
+        position: fixed; inset: 0;
+        z-index: 996;
+        background: rgba(0,0,0,0);
+        transition: background .35s;
+      }
+      .nav-backdrop.visible {
+        display: block;
+        background: rgba(0,0,0,.45);
+      }
+
+      /* ── Drawer panel ── */
+      .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0; right: 0; bottom: 0;
+        width: min(300px, 82vw);
+        background: var(--bg-card);
+        border-left: 1px solid var(--border);
+        box-shadow: -8px 0 40px rgba(0,0,0,.18);
+        padding: 0;
+        gap: 0;
+        z-index: 997;
+        transform: translateX(100%);
+        transition: transform .38s cubic-bezier(.4,0,.2,1);
+        overflow-y: auto;
+      }
+      .nav-links.open {
+        transform: translateX(0);
+      }
+
+      /* ── Drawer header row ── */
+      .nav-links::before {
+        content: 'Menu';
+        display: flex;
+        align-items: center;
+        font-family: 'DM Serif Display', serif;
+        font-size: 1.25rem;
+        color: var(--text);
+        padding: 1.4rem 1.8rem 1.2rem;
+        border-bottom: 1px solid var(--border);
+        letter-spacing: .02em;
+        flex-shrink: 0;
+      }
+
+      /* ── Individual link rows ── */
+      .nav-links li {
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links li:last-child {
+        border-bottom: none;
+      }
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.1rem 1.8rem;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        letter-spacing: .02em;
+        transition: background .18s, color .18s, padding-left .18s;
+      }
+      .nav-links a::after {
+        content: '\f054';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        font-size: .65rem;
+        color: var(--border);
+        transition: color .18s, transform .18s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: var(--accent-light);
+        color: var(--accent);
+        padding-left: 2.2rem;
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        color: var(--accent);
+        transform: translateX(3px);
+      }
+
+      /* ── Footer area inside drawer ── */
+      .nav-links::after {
+        content: 'Muhammad Safwan · 2026';
+        display: block;
+        margin-top: auto;
+        padding: 1.6rem 1.8rem;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .7rem;
+        color: var(--text-muted);
+        letter-spacing: .06em;
+        border-top: 1px solid var(--border);
+        flex-shrink: 0;
+      }
     }
     @media (max-width: 480px) {
       .projects-grid { grid-template-columns: 1fr; }
@@ -731,6 +821,7 @@
       </button>
     </div>
   </div>
+  <div class="nav-backdrop" id="navBackdrop"></div>
 </nav>
 
 <!-- ─── HERO ──────────────────────────────────────────────── -->
@@ -806,7 +897,7 @@
       <span class="section-eyebrow">What I work with</span>
       <h2 class="section-heading">Skills &amp; Expertise</h2>
       <div class="divider"></div>
-      <p class="section-subhead">Not an expert yet, but these are the languages, tools, and practices I've been learning and building with.</p>
+      <p class="section-subhead">Not an expert yet, but these are the languages, tools, and practices I've been learning and building with</p>
     </div>
     <!-- All three cards use align-items: start on the parent grid so they're top-aligned regardless of height -->
     <div class="skills-grid">
@@ -829,9 +920,9 @@
         <ul class="skill-list">
           <li class="skill-item"><i class="fas fa-circle"></i> React &amp; React Native</li>
           <li class="skill-item"><i class="fas fa-circle"></i> Node.js &amp; Express</li>
+          <li class="skill-item"><i class="fas fa-circle"></i> FastApi</li>
+          <li class="skill-item"><i class="fas fa-circle"></i> DBMS</li>
           <li class="skill-item"><i class="fas fa-circle"></i> Git &amp; GitHub</li>
-          <li class="skill-item"><i class="fas fa-circle"></i> Docker &amp; AWS</li>
-          <li class="skill-item"><i class="fas fa-circle"></i> VS Code &amp; WebStorm</li>
         </ul>
       </div>
 
@@ -898,25 +989,25 @@
           <!-- ▼▼ SLIDES — one .carousel-slide per image ▼▼ -->
           <div class="carousel-track">
 
-            <!-- Slide 1: screenshot 1 -->
+            <!-- Slide 1: dashboard view -->
+            <div class="carousel-slide">
+              <img src="dashboard.jpeg"
+                   alt="University FAQ Chatbot — dashboard view"
+                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f1f5f9%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Edashboard.jpeg%3C/text%3E%3C/svg%3E'" />
+            </div>
+
+            <!-- Slide 2: screenshot 1 -->
             <div class="carousel-slide">
               <img src="picture1.jpeg"
                    alt="University FAQ Chatbot — screenshot 1"
                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f1f5f9%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Epicture1.jpeg%3C/text%3E%3C/svg%3E'" />
             </div>
 
-            <!-- Slide 2: screenshot 2 -->
+            <!-- Slide 3: screenshot 2 -->
             <div class="carousel-slide">
               <img src="picture2.jpeg"
                    alt="University FAQ Chatbot — screenshot 2"
                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f1f5f9%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Epicture2.jpeg%3C/text%3E%3C/svg%3E'" />
-            </div>
-
-            <!-- Slide 3: dashboard view -->
-            <div class="carousel-slide">
-              <img src="dashboard.jpeg"
-                   alt="University FAQ Chatbot — dashboard view"
-                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f1f5f9%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Edashboard.jpeg%3C/text%3E%3C/svg%3E'" />
             </div>
 
           </div>
@@ -1148,18 +1239,26 @@
   /* ── Mobile Menu ── */
   const menuToggle = document.getElementById('menuToggle');
   const navLinks   = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-    const icon = menuToggle.querySelector('i');
-    icon.classList.toggle('fa-bars');
-    icon.classList.toggle('fa-times');
-    document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
-  });
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  const backdrop   = document.getElementById('navBackdrop');
+
+  function openMenu() {
+    navLinks.classList.add('open');
+    backdrop.classList.add('visible');
+    menuToggle.querySelector('i').className = 'fas fa-times';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
     navLinks.classList.remove('open');
+    backdrop.classList.remove('visible');
     menuToggle.querySelector('i').className = 'fas fa-bars';
     document.body.style.overflow = '';
-  }));
+  }
+
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.contains('open') ? closeMenu() : openMenu();
+  });
+  backdrop.addEventListener('click', closeMenu);
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 
   /* ── Active Nav on Scroll ── */
   const sections  = document.querySelectorAll('section[id]');
