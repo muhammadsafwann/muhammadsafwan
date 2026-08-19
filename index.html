@@ -4,49 +4,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhammad Safwan · Developer Portfolio</title>
+  <meta name="description" content="Muhammad Safwan — software development student at IBA Sukkur University, building full-stack web and mobile projects with React, Node.js, Python, and FastAPI." />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+ 
   <style>
     /* ─── DESIGN TOKENS ─────────────────────────────────── */
     :root {
       /* Light */
-      --bg:          #fafaf8;
+      --bg:          #faf9fc;
       --bg-card:     #ffffff;
-      --bg-subtle:   #f2f1ee;
-      --text:        #18181b;
-      --text-muted:  #71717a;
-      --border:      #e4e4e7;
-      --accent:      #c97d2e;
-      --accent-light:#fdf0e0;
-      --accent-dark: #a0621f;
-      --nav-bg:      rgba(250,250,248,0.92);
-      --shadow-sm:   0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
-      --shadow-md:   0 4px 20px rgba(0,0,0,.08);
-      --shadow-lg:   0 20px 60px rgba(0,0,0,.10);
-      --radius:      12px;
-      --radius-lg:   20px;
+      --bg-subtle:   #f4f1fa;
+      --text:        #17171f;
+      --text-muted:  #6c6c80;
+      --border:      #e7e4f1;
+      --accent:      #9333ea;
+      --accent-dark: #7c22ce;
+      --accent-2:    #db2777;
+      --accent-3:    #0e7490;
+      --accent-4:    #4f46e5;
+      --accent-light:#f3e8ff;
+      --accent2-tint:#fce7f3;
+      --accent3-tint:#cffafe;
+      --accent4-tint:#e5e3fc;
+      --nav-bg:      rgba(250,249,252,0.82);
+      --shadow-sm:   0 1px 3px rgba(23,17,45,.06), 0 1px 2px rgba(23,17,45,.04);
+      --shadow-md:   0 10px 30px rgba(23,17,45,.08);
+      --shadow-lg:   0 26px 70px rgba(23,17,45,.13);
+      --radius:      16px;
+      --radius-lg:   24px;
+      /* shared signature gradients — vivid in both themes */
+      --grad-1: linear-gradient(135deg,#a855f7 0%,#ec4899 100%);
+      --grad-2: linear-gradient(135deg,#22d3ee 0%,#6366f1 100%);
+      --grad-3: linear-gradient(135deg,#6366f1 0%,#a855f7 100%);
     }
     [data-theme="dark"] {
-      --bg:          #111112;
-      --bg-card:     #1c1c1e;
-      --bg-subtle:   #242426;
-      --text:        #f4f4f5;
-      --text-muted:  #a1a1aa;
-      --border:      #2e2e32;
-      --accent:      #e8963c;
-      --accent-light:#2d1e0a;
-      --accent-dark: #f0b06a;
-      --nav-bg:      rgba(17,17,18,0.92);
-      --shadow-sm:   0 1px 3px rgba(0,0,0,.3);
-      --shadow-md:   0 4px 20px rgba(0,0,0,.4);
-      --shadow-lg:   0 20px 60px rgba(0,0,0,.5);
+      --bg:          #0a0a10;
+      --bg-card:     #15151f;
+      --bg-subtle:   #101017;
+      --text:        #f5f5f8;
+      --text-muted:  #9696aa;
+      --border:      #242432;
+      --accent:      #b17af5;
+      --accent-dark: #cba3fa;
+      --accent-2:    #f472b6;
+      --accent-3:    #22d3ee;
+      --accent-4:    #818cf8;
+      --accent-light:rgba(177,122,245,.16);
+      --accent2-tint:rgba(244,114,182,.16);
+      --accent3-tint:rgba(34,211,238,.16);
+      --accent4-tint:rgba(129,140,248,.16);
+      --nav-bg:      rgba(10,10,16,0.78);
+      --shadow-sm:   0 1px 3px rgba(0,0,0,.4);
+      --shadow-md:   0 10px 30px rgba(0,0,0,.5);
+      --shadow-lg:   0 26px 70px rgba(0,0,0,.6);
     }
-
+ 
     /* ─── RESET ──────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
-
+ 
     body {
       font-family: 'DM Sans', sans-serif;
       background-color: var(--bg);
@@ -55,21 +72,36 @@
       overflow-x: hidden;
       transition: background-color 0.35s, color 0.35s;
     }
-
+ 
     img { display: block; max-width: 100%; }
     a { text-decoration: none; color: inherit; }
     ul { list-style: none; }
-
+ 
     .container {
       max-width: 1140px;
       margin: 0 auto;
       padding: 0 2rem;
     }
-
+ 
     /* ─── TYPOGRAPHY ─────────────────────────────────────── */
-    h1, h2, h3 { font-family: 'DM Serif Display', serif; line-height: 1.15; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
     code, .mono { font-family: 'JetBrains Mono', monospace; }
-
+ 
+    ::selection { background: var(--accent-light); color: var(--accent-dark); }
+ 
+    /* Custom scrollbar */
+    html { scrollbar-color: var(--border) var(--bg); scrollbar-width: thin; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+ 
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+ 
     /* ─── NAV ────────────────────────────────────────────── */
     nav {
       position: sticky;
@@ -92,43 +124,54 @@
       position: relative; /* needed for absolute dropdown positioning */
     }
     .nav-logo {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
       font-size: 1.4rem;
       color: var(--text);
-      letter-spacing: .03em;
+      letter-spacing: .01em;
     }
     .nav-logo span { color: var(--accent); }
-
+ 
     .nav-links {
       display: flex;
-      gap: 2.2rem;
+      gap: .4rem;
       align-items: center;
       position: relative; /* for the underline span */
     }
     .nav-links a {
+      display: inline-block;
       font-size: .9rem;
       font-weight: 500;
+      line-height: 1;
       color: var(--text-muted);
-      transition: color .2s;
+      padding: .55rem .95rem;
+      border-radius: 50px;
       letter-spacing: .02em;
       position: relative; /* stacking context */
+      transition: color .2s, background .25s;
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
-
-    /* Sliding underline */
+    .nav-links a:hover { color: var(--text); background: var(--bg-subtle); }
+    .nav-links a.active {
+      color: #fff;
+      background: var(--accent);
+      box-shadow: 0 6px 16px -4px rgba(147,51,234,.45);
+    }
+ 
+    /* Sliding underline — a thin gradient accent that follows hover/scroll position */
     .nav-underline {
       position: absolute;
       left: 0;
       top: 0;
-      height: 2px;
-      background: var(--accent);
+      height: 2.5px;
+      background: var(--grad-1);
       border-radius: 2px;
+      opacity: .8;
       pointer-events: none;
       transition: left 0.3s ease, width 0.3s ease, top 0.3s ease;
     }
-
+ 
     .nav-right { display: flex; align-items: center; gap: 1rem; }
-
+ 
     /* Theme toggle */
     .theme-toggle {
       cursor: pointer;
@@ -147,6 +190,7 @@
       top: 3px; left: 4px;
       border-radius: 50%;
       background: var(--accent);
+      box-shadow: 0 2px 6px rgba(0,0,0,.22);
       transition: transform .3s, background .3s;
     }
     [data-theme="dark"] .theme-toggle::after { transform: translateX(24px); }
@@ -160,15 +204,17 @@
       pointer-events: none;
     }
     .theme-toggle-icon i { font-size: .65rem; color: var(--text-muted); }
-
+ 
     /* Mobile menu toggle */
     .menu-toggle {
       display: none;
       background: none; border: none;
       cursor: pointer; color: var(--text);
       font-size: 1.3rem; padding: .25rem;
+      transition: color .2s;
     }
-
+    .menu-toggle:hover { color: var(--accent); }
+ 
     /* ─── HERO ───────────────────────────────────────────── */
     #home {
       min-height: 100vh;
@@ -178,13 +224,13 @@
       overflow: hidden;
       padding: 6rem 0 4rem;
     }
-
+ 
     /* Geometric background accent */
     #home::before {
       content: '';
       position: absolute;
-      top: -200px; right: -200px;
-      width: 700px; height: 700px;
+      top: -220px; right: -220px;
+      width: 720px; height: 720px;
       border-radius: 50%;
       background: radial-gradient(circle, var(--accent-light) 0%, transparent 65%);
       pointer-events: none;
@@ -193,14 +239,14 @@
     #home::after {
       content: '';
       position: absolute;
-      bottom: -100px; left: -100px;
-      width: 400px; height: 400px;
+      bottom: -120px; left: -140px;
+      width: 460px; height: 460px;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--accent-light) 0%, transparent 65%);
+      background: radial-gradient(circle, var(--accent3-tint) 0%, transparent 65%);
       pointer-events: none;
       transition: background .35s;
     }
-
+ 
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -223,7 +269,7 @@
       margin-bottom: 1.8rem;
       opacity: 0; animation: fadeUp .7s .1s forwards;
     }
-    .hero-label i { font-size: .65rem; }
+    .hero-label i { font-size: .65rem; animation: pulseDot 2.2s ease-in-out infinite; }
     .hero-name {
       font-size: clamp(3.2rem, 6vw, 5.5rem);
       color: var(--text);
@@ -253,15 +299,15 @@
     .btn-primary {
       display: inline-flex; align-items: center; gap: .6rem;
       padding: .85rem 2rem;
-      background: var(--accent);
+      background: var(--grad-1);
       color: #fff;
       border-radius: var(--radius);
       font-weight: 600;
       font-size: .95rem;
-      transition: transform .2s, box-shadow .2s, background .2s;
-      box-shadow: 0 4px 20px rgba(201,125,46,.3);
+      transition: transform .2s, box-shadow .2s, filter .2s;
+      box-shadow: 0 10px 28px -6px rgba(168,85,247,.45);
     }
-    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,125,46,.4); }
+    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-2px); box-shadow: 0 14px 36px -6px rgba(168,85,247,.55); }
     .btn-ghost {
       display: inline-flex; align-items: center; gap: .6rem;
       padding: .85rem 2rem;
@@ -273,7 +319,7 @@
       transition: border-color .2s, background .2s, transform .2s;
     }
     .btn-ghost:hover { border-color: var(--accent); background: var(--accent-light); transform: translateY(-2px); }
-
+ 
     /* Profile pic */
     .hero-pic-wrap {
       opacity: 0; animation: fadeIn .8s .3s forwards;
@@ -282,8 +328,17 @@
       width: 300px; height: 300px;
       border-radius: 50%;
       padding: 4px;
-      background: conic-gradient(var(--accent), var(--accent-light), var(--accent));
+      position: relative;
+      isolation: isolate;
       box-shadow: var(--shadow-lg);
+    }
+    .hero-pic-ring::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent), var(--accent-3), var(--accent-2), var(--accent));
+      animation: spinRing 18s linear infinite;
+      z-index: -1;
     }
     .hero-pic-inner {
       width: 100%; height: 100%;
@@ -291,21 +346,24 @@
       overflow: hidden;
       background: var(--bg-subtle);
       display: flex; align-items: center; justify-content: center;
+      position: relative;
+      z-index: 1;
     }
     .hero-pic-inner img {
       width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
     }
     .hero-pic-inner .pic-fallback {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
       font-size: 5rem;
       color: var(--accent);
       line-height: 1;
     }
-
+ 
     /* ─── SECTION BASE ───────────────────────────────────── */
     section { padding: 7rem 0; }
     section:nth-child(even) { background: var(--bg-subtle); transition: background .35s; }
-
+ 
     .section-eyebrow {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
@@ -320,6 +378,7 @@
       color: var(--text);
       margin-bottom: 1rem;
     }
+    .section-heading em { font-style: normal; color: var(--accent); }
     .section-subhead {
       color: var(--text-muted);
       max-width: 560px;
@@ -328,16 +387,16 @@
     .section-header { margin-bottom: 4rem; }
     .section-header.centered { text-align: center; }
     .section-header.centered .section-subhead { margin: 0 auto; }
-
+ 
     /* Divider line */
     .divider {
-      width: 48px; height: 3px;
-      background: var(--accent);
-      border-radius: 2px;
+      width: 52px; height: 4px;
+      background: var(--grad-1);
+      border-radius: 3px;
       margin: 1.2rem 0 1.4rem;
     }
     .section-header.centered .divider { margin: 1.2rem auto 1.4rem; }
-
+ 
     /* ─── ABOUT ──────────────────────────────────────────── */
     .about-grid {
       display: grid;
@@ -347,39 +406,51 @@
     }
     .about-text p { color: var(--text-muted); margin-bottom: 1.2rem; font-size: 1.05rem; line-height: 1.85; }
     .about-text p:last-child { margin-bottom: 0; }
-
+ 
     .stats-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.5rem;
     }
+    /* Signature element — bold gradient stat tiles, echoing the reference dashboard's headline metrics */
     .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: var(--grad-1);
       border-radius: var(--radius-lg);
-      padding: 2rem 1.5rem;
+      padding: 2.2rem 1.6rem;
       text-align: center;
-      box-shadow: var(--shadow-sm);
-      transition: transform .3s, box-shadow .3s, background .35s, border-color .35s;
-      position: relative; overflow: hidden;
+      box-shadow: 0 16px 36px -12px rgba(168,85,247,.5);
+      transition: transform .3s, box-shadow .3s;
+      position: relative; overflow: hidden; isolation: isolate;
     }
     .stat-card::before {
       content: '';
       position: absolute; inset: 0;
-      background: linear-gradient(135deg, var(--accent-light), transparent);
-      opacity: 0;
-      transition: opacity .3s;
+      background: radial-gradient(circle at 20% 15%, rgba(255,255,255,.35), transparent 55%);
+      pointer-events: none;
     }
-    .stat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
-    .stat-card:hover::before { opacity: 1; }
+    .stat-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      border: 1px solid rgba(255,255,255,.2);
+      pointer-events: none;
+    }
+    .stat-card:hover { transform: translateY(-6px); box-shadow: 0 22px 46px -12px rgba(168,85,247,.6); }
+    .stat-card:nth-child(2) { background: var(--grad-2); box-shadow: 0 16px 36px -12px rgba(34,211,238,.45); }
+    .stat-card:nth-child(2):hover { box-shadow: 0 22px 46px -12px rgba(34,211,238,.55); }
+    .stat-card:nth-child(3) { background: var(--grad-3); box-shadow: 0 16px 36px -12px rgba(99,102,241,.45); }
+    .stat-card:nth-child(3):hover { box-shadow: 0 22px 46px -12px rgba(99,102,241,.55); }
     .stat-num {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
       font-size: 3rem; line-height: 1;
-      color: var(--accent);
+      color: #fff;
       display: block; margin-bottom: .4rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,.15);
+      position: relative;
     }
-    .stat-lbl { font-size: .88rem; color: var(--text-muted); font-weight: 500; }
-
+    .stat-lbl { font-size: .88rem; color: rgba(255,255,255,.92); font-weight: 600; position: relative; }
+ 
     /* ─── SKILLS ─────────────────────────────────────────── */
     .skills-grid {
       display: grid;
@@ -402,8 +473,13 @@
       background: var(--accent-light);
       display: flex; align-items: center; justify-content: center;
       margin-bottom: 1.4rem;
+      transition: background .35s;
     }
     .skill-card-icon i { color: var(--accent); font-size: 1.2rem; }
+    .skill-card:nth-child(2) .skill-card-icon { background: var(--accent3-tint); }
+    .skill-card:nth-child(2) .skill-card-icon i { color: var(--accent-3); }
+    .skill-card:nth-child(3) .skill-card-icon { background: var(--accent2-tint); }
+    .skill-card:nth-child(3) .skill-card-icon i { color: var(--accent-2); }
     .skill-card h3 {
       font-size: 1.1rem;
       margin-bottom: 1.4rem;
@@ -421,7 +497,11 @@
     }
     .skill-item:hover { background: var(--accent-light); color: var(--accent); }
     .skill-item i { font-size: .7rem; color: var(--accent); flex-shrink: 0; }
-
+    .skill-card:nth-child(2) .skill-item:hover { background: var(--accent3-tint); color: var(--accent-3); }
+    .skill-card:nth-child(2) .skill-item i { color: var(--accent-3); }
+    .skill-card:nth-child(3) .skill-item:hover { background: var(--accent2-tint); color: var(--accent-2); }
+    .skill-card:nth-child(3) .skill-item i { color: var(--accent-2); }
+ 
     /* ─── PROJECTS ───────────────────────────────────────── */
     .projects-grid {
       display: grid;
@@ -439,7 +519,7 @@
       display: flex; flex-direction: column;
     }
     .project-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-lg); }
-
+ 
     /* ── Carousel wrapper ── */
     .carousel {
       position: relative;
@@ -464,7 +544,7 @@
       transition: transform .5s ease;
     }
     .project-card:hover .carousel-slide img { transform: scale(1.03); }
-
+ 
     /* ── Accent badge — floats top-left on the image ── */
     .proj-badge {
       position: absolute;
@@ -478,7 +558,9 @@
     }
     .proj-badge i { color: #fff; font-size: 1rem; }
     .project-card:hover .proj-badge { transform: scale(1.1) rotate(-5deg); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
-
+    .project-card:nth-child(2) .proj-badge { background: var(--accent-3); }
+    .project-card:nth-child(3) .proj-badge { background: var(--accent-4); }
+ 
     /* ── Slide counter pill — top-right ── */
     .carousel-count {
       position: absolute;
@@ -493,7 +575,7 @@
       pointer-events: none;
     }
     .carousel-count.hidden { display: none; }
-
+ 
     /* ── Prev / Next arrows ── */
     .carousel-btn {
       position: absolute; top: 50%; transform: translateY(-50%);
@@ -507,13 +589,13 @@
       opacity: 0; pointer-events: none;
       transition: opacity .2s, background .2s, color .2s;
     }
-    [data-theme="dark"] .carousel-btn { background: rgba(36,36,38,.9); color: #f4f4f5; }
+    [data-theme="dark"] .carousel-btn { background: rgba(21,21,31,.92); color: #f4f4f5; }
     .carousel:hover .carousel-btn { opacity: 1; pointer-events: auto; }
     .carousel-btn.prev { left: 10px; }
     .carousel-btn.next { right: 10px; }
     .carousel-btn:hover { background: var(--accent); color: #fff; }
     .carousel-btn.hidden { display: none !important; }
-
+ 
     /* ── Dot indicators — bottom centre ── */
     .carousel-dots {
       position: absolute; bottom: 10px; left: 50%;
@@ -527,7 +609,7 @@
       transition: background .2s, transform .2s;
     }
     .dot.active { background: #fff; transform: scale(1.35); }
-
+ 
     /* ── Project body ── */
     .project-body { padding: 1.6rem 1.8rem 1.8rem; flex: 1; display: flex; flex-direction: column; }
     .project-body h3 { font-size: 1.15rem; margin-bottom: .5rem; color: var(--text); }
@@ -540,8 +622,11 @@
       font-size: .78rem; font-weight: 600;
       transition: background .2s, border-color .2s;
     }
-    .tag:hover { border-color: var(--accent); }
-
+    .tag:hover { border-color: currentColor; }
+    .tag:nth-child(2) { background: var(--accent3-tint); color: var(--accent-3); }
+    .tag:nth-child(3) { background: var(--accent2-tint); color: var(--accent-2); }
+    .tag:nth-child(4) { background: var(--accent4-tint); color: var(--accent-4); }
+ 
     /* ─── EDUCATION ──────────────────────────────────────── */
     .edu-timeline {
       max-width: 780px;
@@ -563,15 +648,16 @@
       flex-shrink: 0;
       width: 46px; height: 46px;
       border-radius: 50%;
-      background: var(--bg-card);
-      border: 2px solid var(--accent);
+      background: var(--accent);
       display: flex; align-items: center; justify-content: center;
       font-family: 'JetBrains Mono', monospace;
       font-size: .8rem; font-weight: 700;
-      color: var(--accent);
+      color: #fff;
       position: relative; z-index: 1;
+      box-shadow: 0 6px 16px -4px rgba(147,51,234,.4);
       transition: background .35s;
     }
+    .edu-item:nth-child(2) .edu-dot { background: var(--accent-3); box-shadow: 0 6px 16px -4px rgba(14,116,144,.35); }
     .edu-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -592,7 +678,7 @@
       margin-bottom: .8rem;
     }
     .edu-desc { color: var(--text-muted); font-size: .92rem; }
-
+ 
     /* ─── CONTACT ────────────────────────────────────────── */
     .contact-wrap {
       max-width: 700px;
@@ -614,10 +700,14 @@
       color: var(--text);
     }
     .contact-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--accent); }
-    .contact-card i { font-size: 1.8rem; color: var(--accent); margin-bottom: .8rem; display: block; }
+    .contact-card i { font-size: 1.8rem; margin-bottom: .8rem; display: block; color: var(--accent); }
     .contact-card span { font-weight: 600; font-size: .95rem; display: block; margin-bottom: .2rem; }
     .contact-card small { color: var(--text-muted); font-size: .8rem; }
-
+    .contact-card i.fa-linkedin { color: var(--accent-4); }
+    .contact-card i.fa-envelope { color: var(--accent-2); }
+    .contact-card:has(i.fa-linkedin):hover { border-color: var(--accent-4); }
+    .contact-card:has(i.fa-envelope):hover { border-color: var(--accent-2); }
+ 
     /* ─── FOOTER ─────────────────────────────────────────── */
     footer {
       background: var(--bg-card);
@@ -627,7 +717,8 @@
       transition: background .35s, border-color .35s;
     }
     .footer-name {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
       font-size: 1.6rem;
       color: var(--text);
       margin-bottom: .4rem;
@@ -647,9 +738,11 @@
       font-size: 1.05rem;
       transition: background .2s, border-color .2s, color .2s, transform .2s;
     }
-    .social-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-3px); }
+    .social-btn:hover { color: #fff; transform: translateY(-3px); background: var(--accent); border-color: var(--accent); }
+    .social-btn:has(i.fa-linkedin):hover { background: var(--accent-4); border-color: var(--accent-4); }
+    .social-btn:has(i.fa-envelope):hover { background: var(--accent-2); border-color: var(--accent-2); }
     .footer-copy { color: var(--text-muted); font-size: .83rem; }
-
+ 
     /* ─── SCROLL ANIMATION ───────────────────────────────── */
     .reveal {
       opacity: 0;
@@ -657,7 +750,7 @@
       transition: opacity .65s ease, transform .65s ease;
     }
     .reveal.visible { opacity: 1; transform: none; }
-
+ 
     /* ─── KEYFRAMES ──────────────────────────────────────── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(24px); }
@@ -671,7 +764,14 @@
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(6px); }
     }
-
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .45; transform: scale(.75); }
+    }
+ 
     /* ─── RESPONSIVE ─────────────────────────────────────── */
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; text-align: center; }
@@ -711,6 +811,9 @@
       .nav-links.open a:hover {
         color: var(--accent);
       }
+      .nav-links.open a.active {
+        color: #fff;
+      }
       .menu-toggle { display: block; }
       .stats-col { grid-template-columns: 1fr 1fr; }
       section { padding: 5rem 0; }
@@ -718,15 +821,25 @@
     @media (max-width: 480px) {
       .projects-grid { grid-template-columns: 1fr; }
     }
+ 
+    /* ─── ACCESSIBILITY ──────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
-
+ 
 <!-- ─── NAV ──────────────────────────────────────────────── -->
 <nav>
   <div class="nav-inner">
     <a href="#home" class="nav-logo">MS<span>.</span></a>
-
+ 
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
@@ -736,7 +849,7 @@
       <li><a href="#contact">Contact</a></li>
       <span class="nav-underline"></span>
     </ul>
-
+ 
     <div class="nav-right">
       <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle dark/light mode">
         <span class="theme-toggle-icon">
@@ -750,7 +863,7 @@
     </div>
   </div>
 </nav>
-
+ 
 <!-- ─── HERO ──────────────────────────────────────────────── -->
 <section id="home">
   <div class="container">
@@ -778,7 +891,7 @@
   </div>
   <!-- SCROLL HINT REMOVED -->
 </section>
-
+ 
 <!-- ─── ABOUT ─────────────────────────────────────────────── -->
 <section id="about">
   <div class="container">
@@ -813,7 +926,7 @@
     </div>
   </div>
 </section>
-
+ 
 <!-- ─── SKILLS ────────────────────────────────────────────── -->
 <section id="skills">
   <div class="container">
@@ -825,7 +938,7 @@
     </div>
     <!-- All three cards use align-items: start on the parent grid so they're top-aligned regardless of height -->
     <div class="skills-grid">
-
+ 
       <div class="skill-card reveal">
         <div class="skill-card-icon"><i class="fas fa-code"></i></div>
         <h3>Programming Languages</h3>
@@ -837,7 +950,7 @@
           <li class="skill-item"><i class="fas fa-circle"></i> C++</li>
         </ul>
       </div>
-
+ 
       <div class="skill-card reveal">
         <div class="skill-card-icon"><i class="fas fa-layer-group"></i></div>
         <h3>Frameworks &amp; Tools</h3>
@@ -849,7 +962,7 @@
           <li class="skill-item"><i class="fas fa-circle"></i> Git &amp; GitHub</li>
         </ul>
       </div>
-
+ 
       <div class="skill-card reveal">
         <div class="skill-card-icon"><i class="fas fa-users"></i></div>
         <h3>Soft Skills</h3>
@@ -861,11 +974,11 @@
           <li class="skill-item"><i class="fas fa-circle"></i> Agile Methodology</li>
         </ul>
       </div>
-
+ 
     </div>
   </div>
 </section>
-
+ 
 <!-- ─── PROJECTS ──────────────────────────────────────────── -->
 <section id="projects">
   <div class="container">
@@ -876,17 +989,17 @@
       <p class="section-subhead">A few things I've built while learning — from full-stack projects to small experiments I just wanted to try out.</p>
     </div>
     <div class="projects-grid">
-
+ 
       <!--
       ═══════════════════════════════════════════════════════════
         HOW TO ADD / UPDATE IMAGES
         ───────────────────────────────────────────────────────
         SINGLE IMAGE  →  keep just one  .carousel-slide  block.
         MULTIPLE IMAGES → each image gets its own .carousel-slide.
-
+ 
         Put every image file in the SAME folder as index.html
         and reference by filename:  src="screenshot.png"
-
+ 
         Image tips:
           • Desktop screenshots → ~1280×720px (16:9 ideal)
           • Mobile screenshots  → letterbox to 16:9, or they
@@ -895,7 +1008,7 @@
             there are 2+ slides; they hide with 1 slide.
       ═══════════════════════════════════════════════════════════
       -->
-
+ 
       <!-- ══════════════════════════════════════════════════════
            PROJECT 1 — University FAQ Chatbot
            Images: dashboard.jpeg · picture1.jpeg · picture2.jpeg
@@ -903,40 +1016,40 @@
       ══════════════════════════════════════════════════════════ -->
       <div class="project-card reveal">
         <div class="carousel" data-carousel>
-
+ 
           <!-- Badge icon — fa-robot matches the chatbot / FAQ theme -->
           <div class="proj-badge"><i class="fas fa-robot"></i></div>
-
+ 
           <!-- Slide counter pill (auto-hidden when only 1 slide) -->
           <div class="carousel-count"></div>
-
+ 
           <!-- ▼▼ SLIDES — one .carousel-slide per image ▼▼ -->
           <div class="carousel-track">
-
+ 
             <!-- Slide 1: screenshot 1 -->
             <div class="carousel-slide">
               <img src="picture1.jpeg"
                    alt="University FAQ Chatbot — screenshot 1"
-                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f1f5f9%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Epicture1.jpeg%3C/text%3E%3C/svg%3E'" />
+                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f4eefb%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%238b7fa8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Epicture1.jpeg%3C/text%3E%3C/svg%3E'" />
             </div>
-
+ 
             <!-- Slide 2: screenshot 2 -->
             <div class="carousel-slide">
               <img src="picture2.jpeg"
                    alt="University FAQ Chatbot — screenshot 2"
-                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f1f5f9%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Epicture2.jpeg%3C/text%3E%3C/svg%3E'" />
+                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f4eefb%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%238b7fa8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Epicture2.jpeg%3C/text%3E%3C/svg%3E'" />
             </div>
-
+ 
             <!-- Slide 3: dashboard view -->
             <div class="carousel-slide">
               <img src="dashboard.jpeg"
                    alt="University FAQ Chatbot — dashboard view"
-                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f1f5f9%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Edashboard.jpeg%3C/text%3E%3C/svg%3E'" />
+                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f4eefb%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%238b7fa8%22 font-family=%22sans-serif%22 font-size=%2218%22%3Edashboard.jpeg%3C/text%3E%3C/svg%3E'" />
             </div>
-
+ 
           </div>
           <!-- ▲▲ END SLIDES ▲▲ -->
-
+ 
           <button class="carousel-btn prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
           <button class="carousel-btn next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
           <div class="carousel-dots"></div>
@@ -952,7 +1065,7 @@
           </div>
         </div>
       </div>
-
+ 
       <!-- ══════════════════════════════════════════════════════
            PROJECT 2 — Dummy (replace placeholder images & text)
            To add images: replace project2-placeholder.png below
@@ -960,30 +1073,30 @@
       ══════════════════════════════════════════════════════════ -->
       <div class="project-card reveal">
         <div class="carousel" data-carousel>
-
+ 
           <div class="proj-badge"><i class="fas fa-check-square"></i></div>
           <div class="carousel-count"></div>
-
+ 
           <!-- ▼▼ SLIDES ▼▼ -->
           <div class="carousel-track">
-
+ 
             <!-- Slide 1 — replace src with your image filename -->
             <div class="carousel-slide">
               <img src="project2-placeholder.png"
                    alt="Dummy Project — screenshot 1"
-                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23eef2ff%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3EReplace%3A project2-placeholder.png%3C/text%3E%3C/svg%3E'" />
+                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23e9fafc%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%235f8a90%22 font-family=%22sans-serif%22 font-size=%2218%22%3EReplace%3A project2-placeholder.png%3C/text%3E%3C/svg%3E'" />
             </div>
-
+ 
             <!-- Slide 2 — uncomment and set src when ready -->
             <!--
             <div class="carousel-slide">
               <img src="project2-screenshot2.png" alt="Dummy Project — screenshot 2" />
             </div>
             -->
-
+ 
           </div>
           <!-- ▲▲ END SLIDES ▲▲ -->
-
+ 
           <button class="carousel-btn prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
           <button class="carousel-btn next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
           <div class="carousel-dots"></div>
@@ -998,7 +1111,7 @@
           </div>
         </div>
       </div>
-
+ 
       <!-- ══════════════════════════════════════════════════════
            PROJECT 3 — Dummy (replace placeholder images & text)
            To add images: replace project3-placeholder.png below
@@ -1006,37 +1119,37 @@
       ══════════════════════════════════════════════════════════ -->
       <div class="project-card reveal">
         <div class="carousel" data-carousel>
-
+ 
           <div class="proj-badge"><i class="fas fa-cloud-sun"></i></div>
           <div class="carousel-count"></div>
-
+ 
           <!-- ▼▼ SLIDES ▼▼ -->
           <div class="carousel-track">
-
+ 
             <!-- Slide 1 — replace src with your image filename -->
             <div class="carousel-slide">
               <img src="project3-placeholder.png"
                    alt="Dummy Project — screenshot 1"
-                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23f0f9ff%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3EReplace%3A project3-placeholder.png%3C/text%3E%3C/svg%3E'" />
+                   onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23ecebfc%22/%3E%3Ctext x=%22400%22 y=%22230%22 text-anchor=%22middle%22 fill=%22%237876a8%22 font-family=%22sans-serif%22 font-size=%2218%22%3EReplace%3A project3-placeholder.png%3C/text%3E%3C/svg%3E'" />
             </div>
-
+ 
             <!-- Slide 2 — uncomment and set src when ready -->
             <!--
             <div class="carousel-slide">
               <img src="project3-screenshot2.png" alt="Dummy Project — screenshot 2" />
             </div>
             -->
-
+ 
             <!-- Slide 3 — uncomment and set src when ready -->
             <!--
             <div class="carousel-slide">
               <img src="project3-screenshot3.png" alt="Dummy Project — screenshot 3" />
             </div>
             -->
-
+ 
           </div>
           <!-- ▲▲ END SLIDES ▲▲ -->
-
+ 
           <button class="carousel-btn prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
           <button class="carousel-btn next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
           <div class="carousel-dots"></div>
@@ -1051,7 +1164,7 @@
           </div>
         </div>
       </div>
-
+ 
       <!--
       ═══════════════════════════════════════════════════════════
         ADDING A NEW PROJECT
@@ -1064,11 +1177,11 @@
           5. .tag spans  →  tech stack used
       ═══════════════════════════════════════════════════════════
       -->
-
+ 
     </div>
   </div>
 </section>
-
+ 
 <!-- ─── EDUCATION ─────────────────────────────────────────── -->
 <section id="education">
   <div class="container">
@@ -1078,7 +1191,7 @@
       <div class="divider"></div>
     </div>
     <div class="edu-timeline">
-
+ 
       <div class="edu-item reveal">
         <div class="edu-dot">01</div>
         <div class="edu-card">
@@ -1088,7 +1201,7 @@
           <p class="edu-desc">Specialising in software engineering and AI. Maintained consistent academic performance while working on real-world projects.</p>
         </div>
       </div>
-
+ 
       <div class="edu-item reveal">
         <div class="edu-dot">02</div>
         <div class="edu-card">
@@ -1098,11 +1211,11 @@
           <p class="edu-desc">Intensive program in mathematics and computer fundamentals, building a strong analytical foundation.</p>
         </div>
       </div>
-
+ 
     </div>
   </div>
 </section>
-
+ 
 <!-- ─── CONTACT ───────────────────────────────────────────── -->
 <section id="contact">
   <div class="container">
@@ -1131,7 +1244,7 @@
     </div>
   </div>
 </section>
-
+ 
 <!-- ─── FOOTER ────────────────────────────────────────────── -->
 <footer>
   <div class="container">
@@ -1145,7 +1258,7 @@
     <p class="footer-copy">&copy; 2026 Muhammad Safwan. All rights reserved.</p>
   </div>
 </footer>
-
+ 
 <!-- ─── SCRIPTS ───────────────────────────────────────────── -->
 <script>
   /* ── Theme Toggle ── */
@@ -1153,13 +1266,13 @@
   const toggleBtn = document.getElementById('themeToggle');
   const stored = localStorage.getItem('theme') || 'light';
   html.setAttribute('data-theme', stored);
-
+ 
   toggleBtn.addEventListener('click', () => {
     const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     html.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
   });
-
+ 
   /* ── Mobile Menu ── */
   const menuToggle = document.getElementById('menuToggle');
   const navLinks   = document.getElementById('navLinks');
@@ -1173,12 +1286,12 @@
     navLinks.classList.remove('open');
     menuToggle.querySelector('i').className = 'fas fa-bars';
   }));
-
+ 
   /* ── Active Nav on Scroll + Sliding Underline ── */
   const sections  = document.querySelectorAll('section[id]');
   const navAnchors = document.querySelectorAll('.nav-links a');
   const underline = document.querySelector('.nav-underline');
-
+ 
   function moveUnderline(target) {
     if (!target || !underline) return;
     const container = navLinks;
@@ -1188,7 +1301,7 @@
     underline.style.top = (linkRect.bottom - containerRect.top + 2) + 'px';
     underline.style.width = linkRect.width + 'px';
   }
-
+ 
   function updateActiveNav() {
     let current = '';
     sections.forEach(s => { if (window.scrollY + 100 >= s.offsetTop) current = s.id; });
@@ -1201,30 +1314,30 @@
     if (activeLink) moveUnderline(activeLink);
     else if (navAnchors.length) moveUnderline(navAnchors[0]); // fallback to first
   }
-
+ 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
   // set initial active state and underline position
   updateActiveNav();
-
+ 
   // Hover effect: move underline on mouseenter, then restore on mouseleave to active link
   navLinks.addEventListener('mouseenter', (e) => {
     const link = e.target.closest('a');
     if (link) moveUnderline(link);
   }, true); // capture phase to ensure we catch hover on links
-
+ 
   navLinks.addEventListener('mouseleave', () => {
     // restore underline to the currently active link
     const active = navLinks.querySelector('a.active');
     if (active) moveUnderline(active);
     else if (navAnchors.length) moveUnderline(navAnchors[0]);
   });
-
+ 
   // Also move underline on touch (mobile) when a link is clicked – the scroll will update it,
   // but this makes it immediate on tap before the scroll completes.
   navAnchors.forEach(a => {
     a.addEventListener('click', () => moveUnderline(a));
   });
-
+ 
   /* ── Smooth Scroll ── */
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
@@ -1235,7 +1348,7 @@
       }
     });
   });
-
+ 
   /* ── Reveal on Scroll ── */
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach((entry, i) => {
@@ -1250,7 +1363,7 @@
     });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
+ 
   /* ── Counter Animation ── */
   const counterObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -1268,7 +1381,7 @@
     });
   }, { threshold: 0.5 });
   document.querySelectorAll('.stat-num[data-target]').forEach(el => counterObserver.observe(el));
-
+ 
   /* ── Carousel ── */
   document.querySelectorAll('[data-carousel]').forEach(carousel => {
     const track   = carousel.querySelector('.carousel-track');
@@ -1279,7 +1392,7 @@
     const countEl = carousel.querySelector('.carousel-count');
     const total   = slides.length;
     let cur = 0;
-
+ 
     /* Hide chrome when only 1 slide */
     if (total <= 1) {
       prevBtn.classList.add('hidden');
@@ -1288,25 +1401,25 @@
       countEl.classList.add('hidden');
       return;
     }
-
+ 
     /* Build dots */
     slides.forEach((_, i) => {
       const d = document.createElement('span');
       d.className = 'dot' + (i === 0 ? ' active' : '');
       dotsEl.appendChild(d);
     });
-
+ 
     function goTo(n) {
       cur = (n + total) % total;
       track.style.transform = `translateX(-${cur * 100}%)`;
       carousel.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur));
       countEl.textContent = `${cur + 1} / ${total}`;
     }
-
+ 
     goTo(0);
     prevBtn.addEventListener('click', () => goTo(cur - 1));
     nextBtn.addEventListener('click', () => goTo(cur + 1));
-
+ 
     /* Touch / swipe support */
     let startX = 0;
     carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
@@ -1315,7 +1428,9 @@
       if (Math.abs(dx) > 40) goTo(dx < 0 ? cur + 1 : cur - 1);
     });
   });
-
+ 
 </script>
 </body>
 </html>
+
+
